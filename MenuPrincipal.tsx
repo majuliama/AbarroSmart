@@ -37,10 +37,14 @@ export default function MenuPrincipal({ navigation }: any) {
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tarjeta}>
+        <TouchableOpacity
+          style={styles.tarjeta}
+          onPress={() => navigation.navigate('Inventario')}
+          >
           <Text style={styles.tituloTarjeta}>
             Inventario
           </Text>
+
           <Text>
             Control de existencias
           </Text>
@@ -50,21 +54,29 @@ export default function MenuPrincipal({ navigation }: any) {
 
       <View style={styles.fila}>
 
-        <TouchableOpacity style={styles.tarjeta}>
+        <TouchableOpacity
+          style={styles.tarjeta}
+          onPress={() => navigation.navigate('Ventas')}
+          >
           <Text style={styles.tituloTarjeta}>
             Ventas
           </Text>
+
           <Text>
             Registrar cobros
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tarjeta}>
+        <TouchableOpacity
+          style={styles.tarjeta}
+          onPress={() => navigation.navigate('Reportes')}
+          >
           <Text style={styles.tituloTarjeta}>
             Reportes
           </Text>
+
           <Text>
-            Gráficos de utilidades
+          Gráficos de utilidades
           </Text>
         </TouchableOpacity>
 

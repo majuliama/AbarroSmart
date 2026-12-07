@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -10,6 +10,48 @@ import {
 import { Feather } from '@expo/vector-icons';
 
 export default function ListaProductos({ navigation }: any) {
+const [productos, setProductos] = useState<any[]>([]);
+
+useEffect(() => {
+
+
+  fetch('http://10.108.1.69:3000/productos')
+    .then((response) => response.json())
+    .then((data) => {
+      setProductos(data);
+    })
+    .catch((error) => {
+      console.log(error);
+    });
+
+}, []);
+
+const eliminarProducto =
+async (id: string) => {
+
+  try {
+
+    await fetch(
+      `http://10.108.1.69:3000/productos/${id}`,
+      {
+        method: 'DELETE'
+      }
+    );
+
+    setProductos(
+      productos.filter(
+        (p) => p._id !== id
+      )
+    );
+
+  } catch(error) {
+
+    console.log(error);
+
+  }
+
+};
+
   return (
     <View style={styles.container}>
 
@@ -30,105 +72,52 @@ export default function ListaProductos({ navigation }: any) {
           <Text style={styles.header}>Stock</Text>
         </View>
 
-        <View style={styles.fila}>
-          <Text>Arroz (1 kg)</Text>
-          <Text>$25</Text>
+        {productos.map((item) => (
 
-          <View style={styles.acciones}>
-            <Text>50</Text>
+  <View
+    key={item._id}
+    style={styles.fila}
+  >
 
-            <TouchableOpacity
-              style={styles.icono}
-              onPress={() => navigation.navigate('EditarProducto')}
-            >
-              <Feather name="edit" size={18} color="#444" />
-            </TouchableOpacity>
+    <Text>{item.nombre}</Text>
 
-            <TouchableOpacity style={styles.icono}>
-              <Feather name="trash-2" size={18} color="red" />
-            </TouchableOpacity>
-          </View>
-        </View>
+    <Text>${item.precio}</Text>
 
-        <View style={styles.fila}>
-          <Text>Frijol (1 kg)</Text>
-          <Text>$32</Text>
+    <View style={styles.acciones}>
 
-          <View style={styles.acciones}>
-            <Text>40</Text>
+      <Text>{item.stock}</Text>
 
-            <TouchableOpacity
-              style={styles.icono}
-              onPress={() => navigation.navigate('EditarProducto')}
-            >
-              <Feather name="edit" size={18} color="#444" />
-            </TouchableOpacity>
+      <TouchableOpacity
+        style={styles.icono}
+        onPress={() =>
+          navigation.navigate('EditarProducto', { producto: item })
+        }
+      >
+        <Feather
+          name="edit"
+          size={18}
+          color="#444"
+        />
+      </TouchableOpacity>
 
-            <TouchableOpacity style={styles.icono}>
-              <Feather name="trash-2" size={18} color="red" />
-            </TouchableOpacity>
-          </View>
-        </View>
+      <TouchableOpacity
+        style={styles.icono}
+        onPress={() =>
+        eliminarProducto(item._id)
+        }
+      >
+        <Feather
+          name="trash-2"
+          size={18}
+          color="red"
+        />
+      </TouchableOpacity>
 
-        <View style={styles.fila}>
-          <Text>Aceite (1 L)</Text>
-          <Text>$45</Text>
+    </View>
 
-          <View style={styles.acciones}>
-            <Text>15</Text>
+  </View>
 
-            <TouchableOpacity
-              style={styles.icono}
-              onPress={() => navigation.navigate('EditarProducto')}
-            >
-              <Feather name="edit" size={18} color="#444" />
-            </TouchableOpacity>
-
-            <TouchableOpacity style={styles.icono}>
-              <Feather name="trash-2" size={18} color="red" />
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        <View style={styles.fila}>
-          <Text>Azúcar (1 kg)</Text>
-          <Text>$22</Text>
-
-          <View style={styles.acciones}>
-            <Text>30</Text>
-
-            <TouchableOpacity
-              style={styles.icono}
-              onPress={() => navigation.navigate('EditarProducto')}
-            >
-              <Feather name="edit" size={18} color="#444" />
-            </TouchableOpacity>
-
-            <TouchableOpacity style={styles.icono}>
-              <Feather name="trash-2" size={18} color="red" />
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        <View style={styles.fila}>
-          <Text>Leche (1 L)</Text>
-          <Text>$28</Text>
-
-          <View style={styles.acciones}>
-            <Text>25</Text>
-
-            <TouchableOpacity
-              style={styles.icono}
-              onPress={() => navigation.navigate('EditarProducto')}
-            >
-              <Feather name="edit" size={18} color="#444" />
-            </TouchableOpacity>
-
-            <TouchableOpacity style={styles.icono}>
-              <Feather name="trash-2" size={18} color="red" />
-            </TouchableOpacity>
-          </View>
-        </View>
+))}
 
       </View>
 

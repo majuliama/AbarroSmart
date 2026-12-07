@@ -10,6 +10,14 @@ import MenuPrincipal from './MenuPrincipal';
 import ListaProductos from './ListaProductos';
 import EditarProducto from './EditarProducto';
 
+import Inventario from './Inventario';
+
+import Ventas from './Ventas';
+import TicketVenta from './TicketVenta';
+
+import Reportes from './Reportes';
+import ReportesPDF from './ReportesPDF';
+
 const Stack = createNativeStackNavigator();
 
 export default function App() {
@@ -43,6 +51,33 @@ export default function App() {
           component={EditarProducto}
         />
 
+        <Stack.Screen
+          name="Inventario"
+          component={Inventario}
+        />
+
+        <Stack.Screen
+          name="Ventas"
+          component={Ventas}
+        />
+
+        <Stack.Screen
+          name="TicketVenta"
+          component={TicketVenta}
+          options={{
+            headerShown: false
+          }}
+        />
+
+        <Stack.Screen
+          name="Reportes"
+          component={Reportes}
+        />
+
+        <Stack.Screen
+          name="ReportesPDF"
+          component={ReportesPDF}
+        />
 
       </Stack.Navigator>
     </NavigationContainer>

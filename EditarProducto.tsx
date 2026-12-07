@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -7,7 +7,91 @@ import {
   StyleSheet,
 } from 'react-native';
 
-export default function EditarProducto({ navigation }: any) {
+export default function EditarProducto({ navigation, route }: any) {
+  const producto = route?.params?.producto;
+  const [nombre, setNombre] = useState(producto?.nombre || '');
+  const [precio, setPrecio] = useState(String(producto?.precio || ''));
+  const [stock, setStock] = useState(String(producto?.stock || ''));
+  const [fechaCaducidad, setFechaCaducidad] =  useState(producto?.fechaCaducidad || '');
+  
+
+  const guardarProducto = async () => {
+
+    try {
+
+      const response = await fetch(
+        'http://10.108.1.69:3000/productos',
+        {
+          method: 'POST',
+
+          headers: {
+            'Content-Type': 'application/json',
+          },
+
+          body: JSON.stringify({
+            nombre,
+            precio: Number(precio),
+            stock: Number(stock),
+            fechaCaducidad,
+          }),
+        }
+      );
+
+      if (response.ok) {
+
+        alert('Producto guardado');
+
+        navigation.goBack();
+
+      }
+
+    } catch (error) {
+
+      console.log(error);
+
+    }
+
+  };
+
+const actualizarProducto = async () => {
+
+  try {
+
+    await fetch(
+      `http://10.108.1.69:3000/productos/${producto._id}`,
+      {
+        method: 'PUT',
+
+        headers: {
+          'Content-Type':
+          'application/json',
+        },
+
+        body: JSON.stringify({
+          nombre,
+          precio: Number(precio),
+          stock: Number(stock),
+          fechaCaducidad,
+        }),
+      }
+    );
+
+    alert(
+      'Producto actualizado'
+    );
+
+    navigation.goBack();
+
+  } catch(error) {
+
+    console.log(error);
+
+  }
+
+};
+
+
+
   return (
     <View style={styles.container}>
 
@@ -21,7 +105,8 @@ export default function EditarProducto({ navigation }: any) {
 
       <TextInput
         style={styles.input}
-        defaultValue="Leche Entera 1 L"
+        value={nombre}
+        onChangeText={setNombre}
       />
 
       <Text style={styles.label}>
@@ -30,7 +115,8 @@ export default function EditarProducto({ navigation }: any) {
 
       <TextInput
         style={styles.input}
-        defaultValue="$28.00"
+        value={precio}
+        onChangeText={setPrecio}
       />
 
       <Text style={styles.label}>
@@ -39,7 +125,8 @@ export default function EditarProducto({ navigation }: any) {
 
       <TextInput
         style={styles.input}
-        defaultValue="25"
+        value={stock}
+        onChangeText={setStock}
       />
 
       <Text style={styles.label}>
@@ -48,13 +135,20 @@ export default function EditarProducto({ navigation }: any) {
 
       <TextInput
         style={styles.input}
-        defaultValue="15/12/2026"
+        value={fechaCaducidad}
+        onChangeText={setFechaCaducidad}
       />
 
-      <TouchableOpacity style={styles.boton}>
-        <Text style={styles.textoBoton}>
-          Guardar
-        </Text>
+      <TouchableOpacity
+        style={styles.boton}
+        onPress={producto
+          ? actualizarProducto
+          : guardarProducto
+        }
+      >
+      <Text style={styles.textoBoton}>
+        Guardar
+      </Text>
       </TouchableOpacity>
 
       <TouchableOpacity style={styles.boton}>
