@@ -3,12 +3,13 @@ import {
   View,
   Text,
   TouchableOpacity,
-  StyleSheet
+  StyleSheet,
+  ScrollView
 } from 'react-native';
 
 export default function MenuPrincipal({ navigation }: any) {
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
 
       <Text style={styles.empresa}>
         AbarroSmart
@@ -82,7 +83,7 @@ export default function MenuPrincipal({ navigation }: any) {
 
       </View>
 
-    </View>
+    </ScrollView>
   );
 }
 

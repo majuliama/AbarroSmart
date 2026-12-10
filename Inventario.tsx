@@ -10,11 +10,12 @@ import {
 
 export default function Inventario({ navigation }: any) {
   const [productos,setProductos] = useState<any[]>([]);
+  const [busqueda,setBusqueda] =useState('');
 
   useEffect(() => {
 
   fetch(
-    'http://10.108.1.69:3000/inventario'
+    'http://192.168.1.69:3000/inventario'
   )
 
   .then((response) =>
@@ -31,6 +32,17 @@ export default function Inventario({ navigation }: any) {
 
 }, []);
 
+const productosFiltrados =
+productos.filter((item) =>
+
+  item.nombre
+    .toLowerCase()
+    .includes(
+      busqueda.toLowerCase()
+    )
+
+);
+
   return (
     <ScrollView style={styles.container}>
 
@@ -39,8 +51,10 @@ export default function Inventario({ navigation }: any) {
       </Text>
 
       <TextInput
-        style={styles.buscador}
+       style={styles.buscador}
         placeholder="Buscar producto..."
+       value={busqueda}
+       onChangeText={setBusqueda}
       />
 
       <View style={styles.tabla}>
@@ -51,7 +65,7 @@ export default function Inventario({ navigation }: any) {
           <Text style={styles.header}>Existencias</Text>
         </View>
 
-        {productos.map((item) => (
+        {productosFiltrados.map((item) => (
 
   <View
     key={item._id}
@@ -84,8 +98,8 @@ export default function Inventario({ navigation }: any) {
 
       <View style={styles.tarjeta}>
 
-  {productos
-    .filter((item) => item.stock <= 15)
+  {productosFiltrados
+  .filter((item) => item.stock <= 15)
     .map((item) => (
 
       <View
@@ -112,7 +126,7 @@ export default function Inventario({ navigation }: any) {
 
       <View style={styles.tarjeta}>
 
-        {[...productos]
+        {[...productosFiltrados]
 
   .sort(
     (a, b) =>

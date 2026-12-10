@@ -26,7 +26,14 @@ export default function ReportesPDF({ navigation }: any) {
 
       <TouchableOpacity
         style={styles.tarjeta}
-        onPress={() => generarPDF('Ventas Diarias')}
+        onPress={() =>
+          navigation.navigate(
+            'ReporteDetalle',
+            {
+              tipo: 'ventasDiarias'
+            }
+          )
+        }
       >
         <Text style={styles.nombreReporte}>
           Reporte de Ventas Diarias
@@ -35,7 +42,14 @@ export default function ReportesPDF({ navigation }: any) {
 
       <TouchableOpacity
         style={styles.tarjeta}
-        onPress={() => generarPDF('Ventas Semanales')}
+        onPress={() =>
+  navigation.navigate(
+    'ReporteDetalle',
+    {
+      tipo: 'ventasSemanales'
+    }
+  )
+}
       >
         <Text style={styles.nombreReporte}>
           Reporte de Ventas Semanales
@@ -44,7 +58,14 @@ export default function ReportesPDF({ navigation }: any) {
 
       <TouchableOpacity
         style={styles.tarjeta}
-        onPress={() => generarPDF('Inventario')}
+        onPress={() =>
+  navigation.navigate(
+    'ReporteDetalle',
+    {
+      tipo: 'inventario'
+    }
+  )
+}
       >
         <Text style={styles.nombreReporte}>
           Reporte de Inventario
@@ -53,7 +74,14 @@ export default function ReportesPDF({ navigation }: any) {
 
       <TouchableOpacity
         style={styles.tarjeta}
-        onPress={() => generarPDF('Productos Bajos en Stock')}
+        onPress={() =>
+  navigation.navigate(
+    'ReporteDetalle',
+    {
+      tipo: 'bajoStock'
+    }
+  )
+}
       >
         <Text style={styles.nombreReporte}>
           Productos Bajos en Stock
@@ -62,7 +90,14 @@ export default function ReportesPDF({ navigation }: any) {
 
       <TouchableOpacity
         style={styles.tarjeta}
-        onPress={() => generarPDF('Producto Más Vendido')}
+        onPress={() =>
+  navigation.navigate(
+    'ReporteDetalle',
+    {
+      tipo: 'productoMasVendido'
+    }
+  )
+}
       >
         <Text style={styles.nombreReporte}>
           Producto Más Vendido
@@ -71,7 +106,14 @@ export default function ReportesPDF({ navigation }: any) {
 
       <TouchableOpacity
         style={styles.tarjeta}
-        onPress={() => generarPDF('Ganancia Estimada')}
+        onPress={() =>
+  navigation.navigate(
+    'ReporteDetalle',
+    {
+      tipo: 'ganancia'
+    }
+  )
+}
       >
         <Text style={styles.nombreReporte}>
           Ganancia Estimada

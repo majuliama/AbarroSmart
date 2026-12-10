@@ -5,17 +5,19 @@ import {
   TextInput,
   TouchableOpacity,
   StyleSheet,
+  ScrollView
 } from 'react-native';
 
 import { Feather } from '@expo/vector-icons';
 
 export default function ListaProductos({ navigation }: any) {
 const [productos, setProductos] = useState<any[]>([]);
+const [busqueda,setBusqueda] =useState('');
 
 useEffect(() => {
 
 
-  fetch('http://10.108.1.69:3000/productos')
+  fetch('http://192.168.1.69:3000/productos')
     .then((response) => response.json())
     .then((data) => {
       setProductos(data);
@@ -32,7 +34,7 @@ async (id: string) => {
   try {
 
     await fetch(
-      `http://10.108.1.69:3000/productos/${id}`,
+      `http://192.168.1.69:3000/productos/${id}`,
       {
         method: 'DELETE'
       }
@@ -52,8 +54,19 @@ async (id: string) => {
 
 };
 
+const productosFiltrados =
+productos.filter((item) =>
+
+  item.nombre
+  .toLowerCase()
+  .includes(
+    busqueda.toLowerCase()
+  )
+
+);
+
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
 
       <Text style={styles.titulo}>
         Lista de productos
@@ -62,6 +75,8 @@ async (id: string) => {
       <TextInput
         style={styles.buscador}
         placeholder="Buscar producto..."
+        value={busqueda}
+        onChangeText={setBusqueda}
       />
 
       <View style={styles.tabla}>
@@ -72,7 +87,7 @@ async (id: string) => {
           <Text style={styles.header}>Stock</Text>
         </View>
 
-        {productos.map((item) => (
+        {productosFiltrados.map((item) => (
 
   <View
     key={item._id}
@@ -137,7 +152,7 @@ async (id: string) => {
         <Text>Regresar al menú</Text>
       </TouchableOpacity>
 
-    </View>
+    </ScrollView>
   );
 }
 

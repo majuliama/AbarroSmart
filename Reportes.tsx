@@ -31,7 +31,7 @@ export default function Reportes({
   useEffect(() => {
 
     fetch(
-      'http://10.108.1.69:3000/reportes'
+      'http://192.168.1.69:3000/reportes'
     )
 
     .then((response) =>

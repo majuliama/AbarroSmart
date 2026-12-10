@@ -5,6 +5,8 @@ import {
   TextInput,
   TouchableOpacity,
   StyleSheet,
+  Alert,
+  ScrollView
 } from 'react-native';
 
 export default function EditarProducto({ navigation, route }: any) {
@@ -13,14 +15,14 @@ export default function EditarProducto({ navigation, route }: any) {
   const [precio, setPrecio] = useState(String(producto?.precio || ''));
   const [stock, setStock] = useState(String(producto?.stock || ''));
   const [fechaCaducidad, setFechaCaducidad] =  useState(producto?.fechaCaducidad || '');
-  
+  const [categoria,setCategoria] = useState(producto?.categoria || '');
 
   const guardarProducto = async () => {
 
     try {
 
       const response = await fetch(
-        'http://10.108.1.69:3000/productos',
+        'http://192.168.1.69:3000/productos',
         {
           method: 'POST',
 
@@ -30,6 +32,7 @@ export default function EditarProducto({ navigation, route }: any) {
 
           body: JSON.stringify({
             nombre,
+            categoria,
             precio: Number(precio),
             stock: Number(stock),
             fechaCaducidad,
@@ -58,7 +61,7 @@ const actualizarProducto = async () => {
   try {
 
     await fetch(
-      `http://10.108.1.69:3000/productos/${producto._id}`,
+      `http://192.168.1.69:3000/productos/${producto._id}`,
       {
         method: 'PUT',
 
@@ -69,6 +72,7 @@ const actualizarProducto = async () => {
 
         body: JSON.stringify({
           nombre,
+          categoria,
           precio: Number(precio),
           stock: Number(stock),
           fechaCaducidad,
@@ -93,7 +97,7 @@ const actualizarProducto = async () => {
 
 
   return (
-    <View style={styles.container}>
+  <ScrollView style={styles.container}>
 
       <Text style={styles.titulo}>
         Editar producto
@@ -107,6 +111,17 @@ const actualizarProducto = async () => {
         style={styles.input}
         value={nombre}
         onChangeText={setNombre}
+      />
+
+      <Text style={styles.label}>
+        Categoría
+      </Text>
+
+      <TextInput
+        style={styles.input}
+        value={categoria}
+        onChangeText={setCategoria}
+        placeholder="Bebidas, Lácteos, Abarrotes..."
       />
 
       <Text style={styles.label}>
@@ -151,20 +166,38 @@ const actualizarProducto = async () => {
       </Text>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.boton}>
-        <Text style={styles.textoBoton}>
-          Cancelar
-        </Text>
-      </TouchableOpacity>
-
       <TouchableOpacity
-        style={styles.botonSecundario}
-        onPress={() => navigation.goBack()}
-      >
-        <Text>
-          Regresar a Lista de productos
-        </Text>
-      </TouchableOpacity>
+  style={styles.boton}
+  onPress={() =>
+    Alert.alert(
+      'Cancelar cambios',
+      '¿Desea salir sin guardar los cambios?',
+      [
+        {
+          text: 'No',
+          style: 'cancel',
+        },
+        {
+          text: 'Sí',
+          onPress: () => navigation.goBack(),
+        },
+      ]
+    )
+  }
+>
+  <Text style={styles.textoBoton}>
+    Cancelar
+  </Text>
+</TouchableOpacity>
+
+<TouchableOpacity
+  style={styles.botonSecundario}
+  onPress={() => navigation.goBack()}
+>
+  <Text>
+    Regresar a Lista de productos
+  </Text>
+</TouchableOpacity>
 
       <TouchableOpacity
         style={styles.botonSecundario}
@@ -175,7 +208,7 @@ const actualizarProducto = async () => {
         </Text>
       </TouchableOpacity>
 
-    </View>
+    </ScrollView>
   );
 }
 
@@ -222,7 +255,7 @@ const styles = StyleSheet.create({
 
   botonSecundario: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: '#172746',
     padding: 15,
     borderRadius: 10,
     alignItems: 'center',

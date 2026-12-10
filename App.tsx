@@ -17,6 +17,7 @@ import TicketVenta from './TicketVenta';
 
 import Reportes from './Reportes';
 import ReportesPDF from './ReportesPDF';
+import ReporteDetalle from './ReporteDetalle';
 
 const Stack = createNativeStackNavigator();
 
@@ -78,6 +79,12 @@ export default function App() {
           name="ReportesPDF"
           component={ReportesPDF}
         />
+
+        <Stack.Screen
+          name="ReporteDetalle"
+          component={ReporteDetalle}
+        />
+
 
       </Stack.Navigator>
     </NavigationContainer>

@@ -5,43 +5,108 @@ import {
   TextInput,
   TouchableOpacity,
   Alert,
-  StyleSheet
+  StyleSheet,
+  ScrollView
 } from 'react-native';
+
 
 export default function RecuperarContrasena({ navigation } : any) {
 
   const [nueva, setNueva] = useState('');
+  const [usuario, setUsuario] = useState('');
   const [confirmar, setConfirmar] = useState('');
 
-  const cambiarContrasena = () => {
+  const cambiarContrasena =
+async () => {
 
-    if (nueva === '' || confirmar === '') {
-      Alert.alert('Error', 'Complete los campos');
-      return;
-    }
+  if(
+    usuario === '' ||
+    nueva === '' ||
+    confirmar === ''
+  ){
 
-    if (nueva !== confirmar) {
-      Alert.alert(
-        'Error',
-        'Las contraseñas no coinciden'
-      );
-      return;
-    }
+    Alert.alert(
+      'Error',
+      'Complete los campos'
+    );
+
+    return;
+
+  }
+
+  if(nueva !== confirmar){
+
+    Alert.alert(
+      'Error',
+      'Las contraseñas no coinciden'
+    );
+
+    return;
+
+  }
+
+  try {
+
+    const response =
+    await fetch(
+      'http://192.168.1.69:3000/recuperarContrasena',
+      {
+
+        method:'PUT',
+
+        headers:{
+          'Content-Type':
+          'application/json'
+        },
+
+        body:
+        JSON.stringify({
+
+          usuario,
+
+          contrasena:
+          nueva
+
+        })
+
+      }
+    );
+
+    const data =
+    await response.json();
 
     Alert.alert(
       'Éxito',
-      'Contraseña actualizada'
+      data.mensaje
     );
 
-    navigation.navigate('Login');
-  };
+    navigation.navigate(
+      'Login'
+    );
+
+  }
+
+  catch(error){
+
+    console.log(error);
+
+  }
+
+};
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
 
       <Text style={styles.titulo}>
         Recuperar Contraseña
       </Text>
+
+      <TextInput
+        placeholder="Usuario"
+        style={styles.input}
+        value={usuario}
+        onChangeText={setUsuario}
+      />
 
       <TextInput
         placeholder="Nueva contraseña"
@@ -68,7 +133,7 @@ export default function RecuperarContrasena({ navigation } : any) {
         </Text>
       </TouchableOpacity>
 
-    </View>
+    </ScrollView>
   );
 }
 

@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   Alert,
+  ScrollView
 } from 'react-native';
 
 import { Picker }
@@ -21,7 +22,7 @@ const [carrito, setCarrito] = useState<any[]>([]);
 useEffect(() => {
 
   fetch(
-   'http://10.108.1.69:3000/productos'
+   'http://192.168.1.69:3000/productos'
   )
 
   .then((response) =>
@@ -45,7 +46,7 @@ async () => {
 
     const response =
     await fetch(
-      'http://10.108.1.69:3000/ventas',
+      'http://192.168.1.69:3000/ventas',
       {
         method: 'POST',
 
@@ -143,7 +144,7 @@ carrito.reduce(
 );
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}> 
 
       <Text style={styles.titulo}>
         Registro de venta
@@ -252,6 +253,15 @@ carrito.reduce(
 </View>
 
       <TouchableOpacity
+        style={styles.botonSecundario}
+        onPress={agregarProducto}
+      >
+        <Text>
+          Agregar al carrito
+        </Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
         style={styles.boton}
         onPress={registrarVenta}
       >
@@ -277,14 +287,7 @@ carrito.reduce(
         </Text>
       </TouchableOpacity>
 
-      <TouchableOpacity
-        style={styles.botonSecundario}
-        onPress={agregarProducto}
-      >
-        <Text>
-          Agregar al carrito
-        </Text>
-      </TouchableOpacity>
+      
 
       <TouchableOpacity
         style={styles.botonSecundario}
@@ -295,7 +298,7 @@ carrito.reduce(
         </Text>
       </TouchableOpacity>
 
-    </View>
+    </ScrollView>
   );
 }
 

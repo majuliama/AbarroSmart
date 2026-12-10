@@ -4,26 +4,93 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  Image,
+  StyleSheet,
   Alert,
-  StyleSheet
+  Image
 } from 'react-native';
 
 export default function Login({ navigation } : any) {
   const [usuario, setUsuario] = useState('');
   const [contrasena, setContrasena] = useState('');
 
-  const iniciarSesion = () => {
-    if (usuario === '' || contrasena === '') {
-      Alert.alert('Error', 'Complete todos los campos');
-      return;
+  const iniciarSesion =
+async () => {
+
+  if(
+    usuario === '' ||
+    contrasena === ''
+  ){
+
+    Alert.alert(
+      'Error',
+      'Complete todos los campos'
+    );
+
+    return;
+
+  }
+
+  try {
+
+    const response =
+    await fetch(
+      'http://192.168.1.69:3000/login',
+      {
+
+        method: 'POST',
+
+        headers: {
+          'Content-Type':
+          'application/json'
+        },
+
+        body:
+        JSON.stringify({
+
+          usuario,
+
+          contrasena
+
+        })
+
+      }
+    );
+
+    const data =
+    await response.json();
+
+    if(response.ok){
+
+      navigation.navigate(
+        'MenuPrincipal'
+      );
+
+    } else {
+
+      Alert.alert(
+        'Error',
+        data.mensaje
+      );
+
     }
 
-    navigation.navigate('MenuPrincipal');
-  };
+  }
+
+  catch(error){
+
+    console.log(error);
+
+    Alert.alert(
+      'Error',
+      'No se pudo conectar al servidor'
+    );
+
+  }
+
+};
 
   return (
-    <View style={styles.container}>
+    <View style={styles.container}> 
 
       <Image
         source={require('./login.jpeg')}
